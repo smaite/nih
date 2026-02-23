@@ -1,0 +1,225 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-box {
+    background: linear-gradient(160deg, #0c1225 0%, #1a1040 50%, #0c1225 100%);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 22px;
+    padding: 32px 24px 28px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.25s ease;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.modal-title {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin: 0 0 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.modal-avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.modal-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 18px;
+    border: 3px solid rgba(99, 102, 241, 0.4);
+    image-rendering: pixelated;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(99, 102, 241, 0.1);
+    background: #0f172a;
+}
+
+.modal-username {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+}
+
+.modal-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.modal-title-icon {
+    font-size: 1rem;
+}
+
+.modal-title-text {
+    color: #60a5fa;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.modal-points {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.88rem;
+    margin-bottom: 22px;
+}
+
+.modal-tags {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.modal-tag {
+    padding: 5px 14px;
+    border-radius: 22px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+
+.modal-tag--device {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+}
+
+.modal-tiers-heading {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+}
+
+.modal-tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* Amber/orange tier cards like the original */
+.modal-tier-card {
+    border-radius: 16px;
+    padding: 14px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.15s;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #d97706, #b45309);
+    color: #fff;
+}
+
+.modal-tier-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.14), transparent 55%);
+    pointer-events: none;
+}
+
+.modal-tier-card--empty {
+    background: #111827;
+    opacity: 0.45;
+}
+
+.modal-tier-card:hover {
+    transform: scale(1.04);
+}
+
+.modal-tier-card__icon {
+    font-size: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-tier-card__cat {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-tier-card__tier {
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+}

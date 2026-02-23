@@ -1,0 +1,150 @@
+.hof-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 80px;
+    color: #4b5563;
+}
+
+.hof-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(250, 204, 21, 0.2);
+    border-top-color: #facc15;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hof-page {
+    padding: 24px 24px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.hof-hero {
+    text-align: center;
+    padding: 40px 0 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.hof-hero__icon {
+    font-size: 3rem;
+}
+
+.hof-hero__title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #facc15;
+    text-shadow: 0 0 30px rgba(250, 204, 21, 0.4);
+    margin: 0;
+}
+
+.hof-hero__sub {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.hof-empty {
+    text-align: center;
+    padding: 40px 0;
+    color: #4b5563;
+}
+
+.hof-empty-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.hof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.hof-card {
+    background: linear-gradient(158deg, #1a1a2e, #16213e);
+    border: 1px solid rgba(250, 204, 21, 0.2);
+    border-radius: 18px;
+    padding: 24px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.hof-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(250, 204, 21, 0.5);
+}
+
+.hof-card__glow {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.15), transparent 70%);
+    pointer-events: none;
+}
+
+.hof-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 14px;
+    image-rendering: pixelated;
+    border: 2px solid rgba(250, 204, 21, 0.4);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.hof-card__name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.hof-card__achievement {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.hof-card__desc {
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.hof-card__year {
+    font-size: 0.75rem;
+    color: #475569;
+    position: relative;
+    z-index: 1;
+}

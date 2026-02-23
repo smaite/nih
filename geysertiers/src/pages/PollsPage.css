@@ -1,0 +1,217 @@
+.polls-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 80px;
+    color: #374151;
+}
+
+.polls-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(6, 182, 212, 0.15);
+    border-top-color: #06b6d4;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.polls-page {
+    padding: 24px 24px 60px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.polls-heading {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin: 0 0 20px;
+}
+
+.polls-signin-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    color: #a5b4fc;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.polls-signin-btn {
+    margin-left: auto;
+    padding: 6px 16px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #fff;
+    border: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.polls-signin-btn:hover {
+    opacity: 0.85;
+}
+
+.polls-empty {
+    text-align: center;
+    padding: 60px 0;
+    color: #374151;
+}
+
+.polls-empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.polls-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.poll-card {
+    background: linear-gradient(158deg, rgba(12, 18, 37, 0.95), rgba(26, 16, 64, 0.5));
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    border-radius: 18px;
+    padding: 22px;
+    transition: border-color 0.2s;
+}
+
+.poll-card:hover {
+    border-color: rgba(99, 102, 241, 0.35);
+}
+
+.poll-card--closed {
+    opacity: 0.65;
+}
+
+.poll-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.poll-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+.poll-badge--active {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.poll-badge--ended {
+    background: rgba(100, 116, 139, 0.15);
+    color: #64748b;
+}
+
+.poll-date {
+    font-size: 0.75rem;
+    color: #374151;
+}
+
+.poll-question {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin: 0 0 16px;
+    line-height: 1.4;
+}
+
+.poll-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.poll-option {
+    position: relative;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+    text-align: left;
+    color: #e2e8f0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+.poll-option:hover:not(:disabled):not(.poll-option--disabled) {
+    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.poll-option--chosen {
+    border-color: #6366f1 !important;
+    background: rgba(99, 102, 241, 0.08) !important;
+}
+
+.poll-option--disabled {
+    cursor: default;
+}
+
+.poll-option__bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(99, 102, 241, 0.12);
+    transition: width 0.6s ease;
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.poll-option__label {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.poll-option__pct {
+    position: relative;
+    z-index: 1;
+    color: #60a5fa;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.poll-option__check {
+    position: relative;
+    z-index: 1;
+    color: #22c55e;
+    font-weight: 700;
+}
+
+.poll-footer {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: #374151;
+}
